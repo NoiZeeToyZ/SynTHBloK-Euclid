@@ -129,11 +129,9 @@ struct SynTHBloKEuclidWidget : ModuleWidget {
         setPanel(APP->window->loadSvg(asset::plugin(pluginInstance, "res/SynTHBloKEuclid.svg")));
         using namespace rack::componentlibrary;
 
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 3.5f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(EUL::PANEL_W - 3.5f, 3.5f))));
-        // bottom screws (Nov 2026: every module has four, like the hardware)
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 125.f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(EUL::PANEL_W - 3.5f, 125.f))));
+        // Panel polish (Nov 29 2026): VCV's standard screw spots + the NoiZee ToYz lettering on the bottom rail
+        addStdScrews(this);
+        addNztFooter(this);
 
         for (int r = 0; r < 4; r++)
             for (int c = 0; c < 3; c++) {
