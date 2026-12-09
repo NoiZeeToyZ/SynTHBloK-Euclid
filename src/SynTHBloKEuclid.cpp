@@ -132,11 +132,12 @@ struct SynTHBloKEuclidWidget : ModuleWidget {
         // Panel polish (Nov 29 2026): VCV's standard screw spots + the NoiZee ToYz lettering on the bottom rail
         addStdScrews(this);
         addNztFooter(this);
+        addLightSwap(this, "res/SynTHBloKEuclid.svg");   // LIGHT PANEL (Dec 5 2026): the menu's light face
 
         for (int r = 0; r < 4; r++)
             for (int c = 0; c < 3; c++) {
                 addChild(createLightCentered<MicroLightEU<RedGreenBlueLight>>(mm2px(Vec(EUL::KX[c], EUL::KY[r] - 4.8f)), module, SynTHBloKEuclid::KNOB_LIGHT + (r * 3 + c) * 3));
-                addParam(createParamCentered<Trimpot>(mm2px(Vec(EUL::KX[c], EUL::KY[r])), module, r * 3 + c));
+                addParam(createParamCentered<NztGK_T>(mm2px(Vec(EUL::KX[c], EUL::KY[r])), module, r * 3 + c));
             }
         for (int j = 0; j < 3; j++) {
             addChild(createLightCentered<MicroLightEU<RedGreenBlueLight>>(mm2px(Vec(EUL::KX[j], EUL::IN_Y + 5.2f)), module, SynTHBloKEuclid::JACK_LIGHT + j * 3));
@@ -147,6 +148,7 @@ struct SynTHBloKEuclidWidget : ModuleWidget {
             addOutput(createOutputCentered<BlackJack>(mm2px(Vec(EUL::OX[j], EUL::OUT_Y)), module, SynTHBloKEuclid::CH1_OUTPUT + j));
         }
     }
+    void appendContextMenu(Menu* menu) override { addLightMenu(menu, module); }   // LIGHT PANEL (Dec 5 2026)
 };
 
-Model* modelSynTHBloKEuclid = createModel<SynTHBloKEuclid, SynTHBloKEuclidWidget>("Euclid");
+Model* modelSynTHBloKEuclid = createModel<WithLight<SynTHBloKEuclid>, SynTHBloKEuclidWidget>("Euclid");
